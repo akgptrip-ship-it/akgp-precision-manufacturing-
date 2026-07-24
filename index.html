@@ -3,154 +3,898 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Home · AKGP Precision Manufacturing</title>
-<meta name="description" content="AKGP Precision Manufacturing — contract CNC machining, turning, grinding, and assembly.">
+<title>AKGP PRECISION — Additive Manufacturing &amp; Precision Engineering</title>
+<meta name="description" content="Industrial-grade 3D printing: rapid prototyping, engineering-grade parts, and small-batch production in FDM, SLA, SLS, metal, and carbon fiber composites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  :root{
+    --bg:#0A0C0E;
+    --surface:#14171B;
+    --surface-2:#1B1F24;
+    --line:#2A2F35;
+    --steel:#8B93A0;
+    --titanium:#D8DBDF;
+    --signal:#FF6A1A;
+    --signal-dim:#8A3D14;
+    --white:#F5F5F3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--titanium);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--white);
+    letter-spacing:-0.02em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:0.02em;
+  }
+  ::selection{background:var(--signal);color:#0A0C0E;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- layout helpers ---------- */
+  .wrap{max-width:1360px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--signal);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:18px;height:1px;background:var(--signal);}
+  .rule{height:1px;background:var(--line);}
+  .layer-rule{
+    height:6px;
+    background:repeating-linear-gradient(90deg,var(--signal) 0 3px, transparent 3px 9px);
+    opacity:0.35;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,12,14,0.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:1360px;margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:19px;color:var(--white);
+    display:flex;align-items:center;gap:9px;
+  }
+  .logo-mark{
+    width:20px;height:20px;position:relative;
+    background:repeating-linear-gradient(180deg,var(--signal) 0 2.5px, transparent 2.5px 5px);
+    border-radius:2px;
+  }
+  .nav-links{display:flex;gap:36px;align-items:center;}
+  .nav-links a{
+    font-size:14px;color:var(--steel);font-weight:500;
+    transition:color 0.2s;
+    position:relative;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--white);}
+  .nav-cta{
+    background:var(--signal);color:#0A0C0E;
+    padding:10px 20px;border-radius:2px;
+    font-size:13.5px;font-weight:600;
+    border:none;
+    transition:background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover{background:#ff7f3d;transform:translateY(-1px);}
+  .nav-toggle{display:none;background:none;border:none;color:var(--white);font-size:22px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    position:relative;
+    padding:140px 0 80px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:60px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(38px,4.6vw,64px);
+    line-height:1.04;font-weight:700;
+    margin:20px 0 22px;
+  }
+  .hero h1 .accent{color:var(--signal);}
+  .hero p{font-size:17px;color:var(--steel);max-width:480px;line-height:1.6;margin-bottom:34px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    padding:15px 26px;border-radius:2px;font-size:14.5px;font-weight:600;
+    display:inline-flex;align-items:center;gap:9px;
+    transition:all 0.2s;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--signal);color:#0A0C0E;}
+  .btn-primary:hover{background:#ff7f3d;transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--line);color:var(--white);}
+  .btn-ghost:hover{border-color:var(--steel);background:var(--surface);}
+
+  .hero-specs{display:flex;gap:34px;margin-top:48px;flex-wrap:wrap;}
+  .hero-specs div{border-left:1px solid var(--line);padding-left:14px;}
+  .hero-specs .num{font-family:'Space Grotesk';font-size:22px;font-weight:700;color:var(--white);}
+  .hero-specs .lbl{font-family:'IBM Plex Mono';font-size:11px;color:var(--steel);text-transform:uppercase;letter-spacing:0.08em;}
+
+  /* hero canvas build visual */
+  .build-visual{
+    position:relative;aspect-ratio:1/1;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .build-visual canvas{width:100%;height:100%;display:block;}
+  .build-hud{
+    position:absolute;inset:0;padding:18px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    pointer-events:none;
+  }
+  .build-hud-top{display:flex;justify-content:space-between;font-family:'IBM Plex Mono';font-size:10.5px;color:var(--steel);text-transform:uppercase;letter-spacing:0.06em;}
+  .build-hud-top span.live{color:var(--signal);}
+  .build-hud-bot{font-family:'IBM Plex Mono';font-size:10.5px;color:var(--steel);display:flex;justify-content:space-between;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--signal);display:inline-block;margin-right:6px;animation:pulse 1.4s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  /* ---------- section shell ---------- */
+  section{padding:110px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,3vw,40px);margin-top:16px;font-weight:700;line-height:1.1;}
+  .section-head p{color:var(--steel);margin-top:16px;font-size:15.5px;line-height:1.6;}
+
+  /* ---------- tech showcase ---------- */
+  .tech-tabs{display:flex;flex-wrap:wrap;gap:2px;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:0;}
+  .tech-tab{
+    flex:1;min-width:150px;padding:16px 18px;background:var(--surface);
+    border-right:1px solid var(--line);
+    text-align:left;color:var(--steel);
+  }
+  .tech-tab:last-child{border-right:none;}
+  .tech-tab .t-name{font-family:'Space Grotesk';font-weight:600;color:var(--white);font-size:14.5px;display:block;margin-bottom:3px;}
+  .tech-tab .t-sub{font-size:11.5px;font-family:'IBM Plex Mono';}
+  .tech-tab.active{background:var(--surface-2);box-shadow:inset 0 2px 0 var(--signal);}
+  .tech-tab.active .t-sub{color:var(--signal);}
+
+  .tech-panel{
+    border:1px solid var(--line);border-top:none;
+    background:var(--surface);
+    padding:44px;
+    display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:36px;
+  }
+  .tech-panel-col h4{
+    font-family:'IBM Plex Mono';font-size:11px;text-transform:uppercase;letter-spacing:0.1em;
+    color:var(--signal);margin-bottom:14px;
+  }
+  .tech-panel-col p, .tech-panel-col li{font-size:14px;color:var(--steel);line-height:1.65;}
+  .tech-panel-col ul{list-style:none;}
+  .tech-panel-col li{padding-left:14px;position:relative;margin-bottom:6px;}
+  .tech-panel-col li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:1px;background:var(--signal);}
+  .accuracy-bar{height:4px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden;}
+  .accuracy-fill{height:100%;background:var(--signal);}
+
+  /* ---------- quote system ---------- */
+  .quote-box{
+    border:1px solid var(--line);background:var(--surface);border-radius:4px;
+    display:grid;grid-template-columns:1fr 1px 1fr;
+  }
+  .quote-divider{background:var(--line);}
+  .quote-left, .quote-right{padding:44px;}
+  .dropzone{
+    border:1.5px dashed var(--line);border-radius:3px;
+    padding:44px 20px;text-align:center;
+    transition:border-color 0.2s, background 0.2s;
+    cursor:pointer;
+  }
+  .dropzone:hover, .dropzone.drag{border-color:var(--signal);background:rgba(255,106,26,0.04);}
+  .dropzone .icon{font-family:'IBM Plex Mono';font-size:28px;color:var(--signal);margin-bottom:10px;}
+  .dropzone .fname{font-family:'IBM Plex Mono';font-size:12.5px;color:var(--steel);margin-top:12px;}
+  .field-row{margin-top:22px;}
+  .field-row label{font-family:'IBM Plex Mono';font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--steel);display:block;margin-bottom:8px;}
+  select, input[type=number]{
+    width:100%;background:var(--surface-2);border:1px solid var(--line);color:var(--white);
+    padding:12px 14px;border-radius:2px;font-family:'Inter';font-size:14px;
+  }
+  select:focus, input:focus{outline:2px solid var(--signal);outline-offset:1px;}
+  .quote-summary-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--steel);}
+  .quote-summary-row span.v{color:var(--white);font-family:'IBM Plex Mono';}
+  .quote-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:20px;border-top:1px solid var(--line);}
+  .quote-total .amt{font-family:'Space Grotesk';font-size:36px;font-weight:700;color:var(--signal);}
+  .quote-total .lbl{font-family:'IBM Plex Mono';font-size:11px;color:var(--steel);text-transform:uppercase;}
+
+  /* ---------- capability grid ---------- */
+  .cap-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .cap-item{padding:30px 22px;border-right:1px solid var(--line);background:var(--surface);transition:background 0.2s;}
+  .cap-item:last-child{border-right:none;}
+  .cap-item:hover{background:var(--surface-2);}
+  .cap-item .cn{font-family:'IBM Plex Mono';color:var(--signal);font-size:11px;margin-bottom:14px;}
+  .cap-item h4{font-size:15px;margin-bottom:8px;font-weight:600;}
+  .cap-item p{font-size:13px;color:var(--steel);line-height:1.55;}
+
+  /* ---------- industries ---------- */
+  .industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .industry-card{background:var(--bg);padding:38px 30px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:background 0.25s;}
+  .industry-card:hover{background:var(--surface);}
+  .industry-card .in{font-family:'IBM Plex Mono';font-size:11px;color:var(--steel);}
+  .industry-card h4{font-size:19px;margin:26px 0 8px;}
+  .industry-card p{font-size:13.5px;color:var(--steel);line-height:1.55;}
+
+  /* ---------- materials ---------- */
+  .material-strip{border-top:1px solid var(--line);}
+  .material-row{
+    display:grid;grid-template-columns:180px 1fr 140px 140px 1.3fr;gap:24px;align-items:center;
+    padding:20px 0;border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .material-row.head{
+    font-family:'IBM Plex Mono';font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--steel);
+    padding-bottom:14px;
+  }
+  .material-row .m-name{font-family:'Space Grotesk';font-weight:600;color:var(--white);font-size:15px;}
+  .strength-dots{display:flex;gap:4px;}
+  .strength-dots i{width:14px;height:5px;background:var(--line);display:inline-block;border-radius:1px;}
+  .strength-dots i.on{background:var(--signal);}
+  .material-row .apps{color:var(--steel);}
+
+  /* ---------- gallery ---------- */
+  .gallery-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:2px;}
+  .g-item{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);}
+  .g-item.big{grid-row:span 2;}
+  .g-item .g-canvas{position:absolute;inset:0;}
+  .g-item .g-tag{position:absolute;bottom:0;left:0;right:0;padding:16px 18px;background:linear-gradient(0deg,rgba(10,12,14,0.92),transparent);}
+  .g-item .g-tag .gn{font-family:'IBM Plex Mono';font-size:10px;color:var(--signal);text-transform:uppercase;letter-spacing:0.08em;}
+  .g-item .g-tag h5{font-size:15px;margin-top:4px;}
+
+  /* ---------- why us ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line);}
+  .why-item{padding:36px 20px 0;border-right:1px solid var(--line);}
+  .why-item:last-child{border-right:none;}
+  .why-item .wn{font-family:'Space Grotesk';font-size:28px;font-weight:700;color:var(--line);margin-bottom:14px;}
+  .why-item h4{font-size:15px;margin-bottom:8px;}
+  .why-item p{font-size:13px;color:var(--steel);line-height:1.55;}
+
+  /* ---------- workflow ---------- */
+  .flow{display:flex;position:relative;margin-top:20px;}
+  .flow::before{content:'';position:absolute;top:22px;left:0;right:0;height:1px;background:var(--line);}
+  .flow-step{flex:1;position:relative;padding-top:60px;text-align:left;padding-right:20px;}
+  .flow-step .fs-dot{
+    position:absolute;top:12px;left:0;width:21px;height:21px;border-radius:50%;
+    background:var(--bg);border:1px solid var(--signal);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono';font-size:10px;color:var(--signal);
+  }
+  .flow-step h4{font-size:14.5px;margin-bottom:6px;}
+  .flow-step p{font-size:12.5px;color:var(--steel);line-height:1.5;}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .contact-form label{font-family:'IBM Plex Mono';font-size:11px;text-transform:uppercase;color:var(--steel);letter-spacing:0.08em;display:block;margin-bottom:8px;}
+  .contact-form input, .contact-form textarea{
+    width:100%;background:var(--surface);border:1px solid var(--line);color:var(--white);
+    padding:13px 14px;border-radius:2px;font-family:'Inter';font-size:14px;margin-bottom:18px;
+  }
+  .contact-form textarea{resize:vertical;min-height:100px;}
+  .contact-info-item{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);}
+  .contact-info-item .ci-label{font-family:'IBM Plex Mono';font-size:11px;color:var(--signal);width:90px;flex-shrink:0;text-transform:uppercase;padding-top:2px;}
+  .map-box{margin-top:24px;height:180px;border:1px solid var(--line);background:var(--surface);position:relative;overflow:hidden;}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:56px 0 30px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;}
+  .footer-grid h5{font-family:'IBM Plex Mono';font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--steel);margin-bottom:16px;}
+  .footer-grid a{display:block;font-size:13.5px;color:var(--steel);margin-bottom:10px;transition:color 0.2s;}
+  .footer-grid a:hover{color:var(--white);}
+  .footer-bottom{display:flex;justify-content:space-between;margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--steel);font-family:'IBM Plex Mono';}
+
+  /* chat assistant bubble */
+  .chat-fab{
+    position:fixed;bottom:26px;right:26px;z-index:90;
+    width:56px;height:56px;border-radius:50%;
+    background:var(--signal);color:#0A0C0E;border:none;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+    box-shadow:0 8px 24px rgba(255,106,26,0.35);
+    transition:transform 0.2s;
+  }
+  .chat-fab:hover{transform:scale(1.06);}
+
+  .reveal{opacity:0;transform:translateY(24px);}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .tech-panel{grid-template-columns:1fr 1fr;}
+    .cap-grid{grid-template-columns:repeat(2,1fr);}
+    .cap-item{border-bottom:1px solid var(--line);}
+    .industry-grid{grid-template-columns:1fr 1fr;}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .why-item{border-bottom:1px solid var(--line);padding-bottom:24px;}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px;}
+    .g-item.big{grid-row:span 1;grid-column:span 2;}
+    .contact-grid{grid-template-columns:1fr;}
+    .quote-box{grid-template-columns:1fr;}
+    .quote-divider{display:none;}
+    .flow{flex-direction:column;gap:30px;}
+    .flow::before{display:none;}
+    .flow-step{padding-top:0;padding-left:44px;}
+    .flow-step .fs-dot{top:0;left:0;}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none;}
+    .material-row{grid-template-columns:1fr 1fr;gap:10px;}
+    .material-row .apps, .material-row:not(.head) > *:nth-child(3){display:none;}
+    .tech-panel{grid-template-columns:1fr;padding:28px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
-    <a href="index.html" class="brand">
-      <span class="mark">GP</span>
-      <span>AKGP<small>PRECISION MFG.</small></span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-        <a href="index.html" class="active">Home</a>
-        <a href="services.html">Services</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="capabilities.html">Capabilities</a>
-        <a href="events.html">Events</a>
-        <a href="blog.html">Blog</a>
-        <a href="contact.html" class="nav-cta">Get a Quote</a>
-    </nav>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M0 1H22" stroke="currentColor" stroke-width="2"/><path d="M0 8H22" stroke="currentColor" stroke-width="2"/><path d="M0 15H22" stroke="currentColor" stroke-width="2"/></svg>
-    </button>
-  </div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="logo-mark"></span>AKGP PRECISION</div>
+    <div class="nav-links">
+      <a href="#tech">Technology</a>
+      <a href="#quote">Instant Quote</a>
+      <a href="#materials">Materials</a>
+      <a href="#gallery">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="nav-cta">Get Instant Quote</button>
+  </nav>
 </header>
 
-<main>
-  <section class="hero blueprint-bg">
-    <div class="wrap hero-grid">
-      <div class="reveal in">
-        <div class="tag"><span class="reg-mark"></span> ENGINEERING SOLUTIONS · EST. 2011</div>
-        <h1>Precision parts,<br><em>held to tolerance,</em><br>on your schedule.</h1>
-        <p class="lede">AKGP is a contract manufacturer running CNC milling, turning, and precision grinding for teams who can't afford a part that's "close enough." Prototype batches through full production runs.</p>
-        <div class="hero-ctas">
-          <a href="contact.html" class="btn btn-primary">Request a quote <span class="btn-arrow">→</span></a>
-          <a href="portfolio.html" class="btn btn-ghost">See the work</a>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Additive Manufacturing · Est. Tolerance ±0.05mm</div>
+      <h1>Turning digital designs into <span class="accent">real&#8209;world</span> innovation.</h1>
+      <p>Rapid prototyping, engineering-grade components, and small-batch production — built in FDM, SLA, SLS, metal, and carbon-reinforced composites. Upload a file, get an engineering-reviewed quote in hours.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary">Get Instant Quote →</button>
+        <button class="btn btn-ghost">Upload CAD File</button>
+      </div>
+      <div class="hero-specs">
+        <div><div class="num">±0.05mm</div><div class="lbl">Dimensional Accuracy</div></div>
+        <div><div class="num">24hr</div><div class="lbl">Quote Turnaround</div></div>
+        <div><div class="num">30+</div><div class="lbl">Engineering Materials</div></div>
+        <div><div class="num">100%</div><div class="lbl">Inspected on Delivery</div></div>
+      </div>
+    </div>
+    <div class="build-visual">
+      <canvas id="buildCanvas"></canvas>
+      <div class="build-hud">
+        <div class="build-hud-top">
+          <span><span class="dot"></span><span class="live">BUILD IN PROGRESS</span></span>
+          <span id="layerCount">LAYER 000 / 240</span>
+        </div>
+        <div class="build-hud-bot">
+          <span>MATERIAL: TI-6AL-4V</span>
+          <span>NOZZLE 210°C</span>
         </div>
       </div>
-      <div class="spec-panel reveal in">
-        <div class="spec-row"><span>MATERIAL</span><span>6061-T6 ALUMINUM</span></div>
-        <div class="spec-row"><span>PROCESS</span><span>5-AXIS CNC MILLING</span></div>
-        <div class="spec-row"><span>SURFACE</span><span>ANODIZE, TYPE II</span></div>
-        <div class="spec-row"><span>LEAD TIME</span><span>7–10 DAYS</span></div>
-        <div class="spec-callout">
-          <div>
-            <div class="dim">⌀12.700 <span style="color:var(--paper-faint); font-size:16px;">±0.005mm</span></div>
-            <small>Held tolerance, first article inspection</small>
-          </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECH SHOWCASE ================= -->
+<section id="tech">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Print Technologies</div>
+      <h2>Five processes. One engineering standard.</h2>
+      <p>Every job is matched to the process that fits the part's function — not just the fastest or cheapest option.</p>
+    </div>
+
+    <div class="tech-tabs" id="techTabs"></div>
+    <div class="tech-panel" id="techPanel"></div>
+  </div>
+</section>
+
+<!-- ================= INSTANT QUOTE ================= -->
+<section id="quote" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Instant Quote System</div>
+      <h2>From file to firm price, in one upload.</h2>
+      <p>Drop in your CAD file — we auto-detect volume and geometry, you set material and finish, and see a live estimate.</p>
+    </div>
+
+    <div class="quote-box">
+      <div class="quote-left">
+        <div class="dropzone" id="dropzone">
+          <div class="icon">⇪</div>
+          <div style="font-weight:600;color:var(--white);font-size:15px;">Drop STL, STEP, or IGES file</div>
+          <div style="font-size:12.5px;color:var(--steel);margin-top:6px;">or click to browse — max 200MB</div>
+          <div class="fname" id="fname">No file selected</div>
+        </div>
+
+        <div class="field-row">
+          <label>Material</label>
+          <select id="matSelect">
+            <option>PLA — General Prototyping</option>
+            <option>ABS — Durable Functional Parts</option>
+            <option>Nylon (SLS) — Load-Bearing Components</option>
+            <option>Carbon Fiber Nylon — High Stiffness</option>
+            <option>Aluminum (DMLS)</option>
+            <option>Titanium Ti-6Al-4V</option>
+            <option>Stainless Steel 316L</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label>Finish Quality</label>
+          <select id="finSelect">
+            <option>Standard — As-Printed</option>
+            <option>Fine — Sanded &amp; Deburred</option>
+            <option>Premium — Bead-Blasted / Polished</option>
+            <option>Production — Painted &amp; Inspected</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label>Quantity</label>
+          <input type="number" id="qtyInput" value="1" min="1">
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="stat-strip">
-    <div class="wrap">
-      <div class="stat"><div class="num">15+</div><div class="label">Years of precision</div></div>
-      <div class="stat"><div class="num">1,200+</div><div class="label">Custom projects shipped</div></div>
-      <div class="stat"><div class="num">99.9%</div><div class="label">Parts to spec, first pass</div></div>
-    </div>
-  </section>
+      <div class="quote-divider"></div>
 
-  <section>
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <div class="tag"><span class="reg-mark"></span> CAPABILITIES</div>
-          <h2>One shop, four disciplines.</h2>
+      <div class="quote-right">
+        <h4 style="font-size:13px;font-family:'IBM Plex Mono';text-transform:uppercase;letter-spacing:0.08em;color:var(--steel);margin-bottom:18px;">Estimate Breakdown</h4>
+        <div class="quote-summary-row"><span>Material base cost</span><span class="v" id="baseCost">$14.00</span></div>
+        <div class="quote-summary-row"><span>Finish surcharge</span><span class="v" id="finCost">$0.00</span></div>
+        <div class="quote-summary-row"><span>Quantity multiplier</span><span class="v" id="qtyMult">×1</span></div>
+        <div class="quote-summary-row"><span>Est. lead time</span><span class="v" id="leadTime">2–3 days</span></div>
+        <div class="quote-total">
+          <div><div class="lbl">Estimated Total</div><div class="amt" id="totalCost">$14.00</div></div>
+          <button class="btn btn-primary">Request Review</button>
         </div>
-        <p>From a single fixture to a production cell — we keep the whole job under one roof so tolerances don't get lost in handoffs.</p>
-      </div>
-      <div class="grid grid-3">
-        <div class="card reveal"><span class="idx">01</span><h3>CNC Milling</h3><p>3, 4, and 5-axis milling for aluminum, steel, and engineering plastics — prototypes through production.</p><div class="tolerance">± 0.005mm typical</div></div>
-        <div class="card reveal"><span class="idx">02</span><h3>CNC Turning</h3><p>Live-tool turning for shafts, bushings, and rotationally symmetric components in small and large batches.</p><div class="tolerance">Ø 3mm – 200mm</div></div>
-        <div class="card reveal"><span class="idx">03</span><h3>Precision Grinding</h3><p>Surface and cylindrical grinding for mating surfaces and finishes that machining alone can't hold.</p><div class="tolerance">Ra 0.2 finish</div></div>
-        <div class="card reveal"><span class="idx">04</span><h3>Assembly &amp; QC</h3><p>Sub-assembly, testing, and full dimensional inspection before anything leaves the floor.</p><div class="tolerance">CMM verified</div></div>
-        <div class="card reveal"><span class="idx">05</span><h3>Rapid Prototyping</h3><p>Same-week turnaround on single parts and short runs so design iterations don't stall a program.</p><div class="tolerance">48hr quote</div></div>
-        <div class="card reveal"><span class="idx">06</span><h3>Production Runs</h3><p>Repeatable, documented processes for runs from 50 to 50,000 units without drift between batches.</p><div class="tolerance">Lot-traceable</div></div>
+        <p style="font-size:12px;color:var(--steel);margin-top:18px;line-height:1.6;">Estimate based on typical part volume for demonstration. Final price is confirmed after engineering review of your actual file geometry.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <div class="tag"><span class="reg-mark"></span> HOW WORK MOVES</div>
-          <h2>Quote to delivery, four steps.</h2>
-        </div>
-      </div>
-      <div class="divider-list reveal">
-        <div class="divider-item"><span class="num">01</span><div><h3>Send your files</h3><p>CAD, drawings, or a napkin sketch with tolerances — we'll tell you honestly if something needs adjusting before it hits the floor.</p></div></div>
-        <div class="divider-item"><span class="num">02</span><div><h3>Quote in 48 hours</h3><p>Material, process, and lead time laid out clearly, with DFM notes if we see a way to save you cost.</p></div></div>
-        <div class="divider-item"><span class="num">03</span><div><h3>We cut metal</h3><p>Programmed, machined, and inspected against your drawing — with first-article sign-off on new parts.</p></div></div>
-        <div class="divider-item"><span class="num">04</span><div><h3>Ship with paperwork</h3><p>Inspection reports, certs, and packaging that survives the trip, not just the shop floor.</p></div></div>
-      </div>
+<!-- ================= CAPABILITY ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Engineering Capability</div>
+      <h2>More than a print farm.</h2>
+      <p>An in-house engineering team supports every stage from concept to finished assembly.</p>
     </div>
-  </section>
+    <div class="cap-grid">
+      <div class="cap-item"><div class="cn">01</div><h4>CAD Design Support</h4><p>Design-for-manufacture review before your part ever hits the build plate.</p></div>
+      <div class="cap-item"><div class="cn">02</div><h4>Reverse Engineering</h4><p>3D scanning and re-modeling of legacy or discontinued parts.</p></div>
+      <div class="cap-item"><div class="cn">03</div><h4>Functional Prototypes</h4><p>Parts built to withstand real testing, not just visual review.</p></div>
+      <div class="cap-item"><div class="cn">04</div><h4>Low-Volume Manufacturing</h4><p>Bridge production runs of 10–10,000 units without hard tooling.</p></div>
+      <div class="cap-item"><div class="cn">05</div><h4>Custom Tooling &amp; Fixtures</h4><p>Jigs, fixtures, and end-of-arm tooling built to your line's spec.</p></div>
+    </div>
+  </div>
+</section>
 
-  <section class="cta-band">
-    <div class="wrap">
-      <h2>Have a drawing that needs to become a part?</h2>
-      <a href="contact.html" class="btn btn-primary">Get a quote <span class="btn-arrow">→</span></a>
+<!-- ================= INDUSTRIES ================= -->
+<section style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Industries Served</div>
+      <h2>Built for teams where tolerance matters.</h2>
     </div>
-  </section>
-</main>
+    <div class="industry-grid">
+      <div class="industry-card"><div class="in">/ 01</div><h4>Aerospace</h4><p>Lightweight brackets, ducting, and flight-test hardware in titanium and PEEK.</p></div>
+      <div class="industry-card"><div class="in">/ 02</div><h4>Automotive</h4><p>Jigs, fixtures, and low-volume trim components for OEM and motorsport teams.</p></div>
+      <div class="industry-card"><div class="in">/ 03</div><h4>Medical</h4><p>Biocompatible surgical guides and anatomical models to spec.</p></div>
+      <div class="industry-card"><div class="in">/ 04</div><h4>Robotics</h4><p>Structural chassis components and rapid iteration for prototype robots.</p></div>
+      <div class="industry-card"><div class="in">/ 05</div><h4>Industrial Equipment</h4><p>Replacement parts and custom tooling for legacy machinery.</p></div>
+      <div class="industry-card"><div class="in">/ 06</div><h4>Consumer Products</h4><p>Design-verification prototypes ahead of injection-mold tooling.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MATERIALS ================= -->
+<section id="materials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Materials Library</div>
+      <h2>Thirty-plus materials, one spec sheet.</h2>
+    </div>
+    <div class="material-strip">
+      <div class="material-row head">
+        <span>Material</span><span>Strength</span><span>Heat Resist.</span><span>Best For</span><span>Notes</span>
+      </div>
+      <div id="materialRows"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Project Gallery</div>
+      <h2>Selected work.</h2>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why Choose Us</div>
+      <h2>Five reasons engineering teams stay.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><div class="wn">01</div><h4>High Precision</h4><p>±0.05mm dimensional accuracy, verified on every batch.</p></div>
+      <div class="why-item"><div class="wn">02</div><h4>Fast Turnaround</h4><p>Quotes in hours, prototypes in days — not weeks.</p></div>
+      <div class="why-item"><div class="wn">03</div><h4>Engineering Expertise</h4><p>Every order reviewed by an engineer, not just a slicer.</p></div>
+      <div class="why-item"><div class="wn">04</div><h4>Quality Inspection</h4><p>Dimensional reports available on request for every part.</p></div>
+      <div class="why-item"><div class="wn">05</div><h4>Confidential Manufacturing</h4><p>NDA-covered by default. Your files never leave our systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORKFLOW ================= -->
+<section style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Customer Workflow</div>
+      <h2>Five steps from file to delivery.</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="fs-dot">1</div><h4>Upload Design</h4><p>Submit your CAD file and requirements.</p></div>
+      <div class="flow-step"><div class="fs-dot">2</div><h4>Engineering Review</h4><p>We check geometry, material fit, and tolerances.</p></div>
+      <div class="flow-step"><div class="fs-dot">3</div><h4>Manufacturing</h4><p>Your part is built on the matched process.</p></div>
+      <div class="flow-step"><div class="fs-dot">4</div><h4>Quality Check</h4><p>Dimensional and visual inspection before packing.</p></div>
+      <div class="flow-step"><div class="fs-dot">5</div><h4>Delivery</h4><p>Shipped with full documentation and tracking.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Get In Touch</div>
+      <h2 style="font-size:32px;margin:16px 0 26px;">Request a quote or talk to an engineer.</h2>
+      <form class="contact-form" onsubmit="event.preventDefault();">
+        <label>Name</label>
+        <input type="text" placeholder="Your name">
+        <label>Email</label>
+        <input type="email" placeholder="you@company.com">
+        <label>Project Details</label>
+        <textarea placeholder="Tell us about your part, material, and timeline..."></textarea>
+        <label>CAD File (optional)</label>
+        <input type="file">
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px;">Send Request</button>
+      </form>
+    </div>
+    <div>
+      <div class="contact-info-item"><span class="ci-label">Email</span><span>quotes@akgpprecision.com</span></div>
+      <div class="contact-info-item"><span class="ci-label">Phone</span><span>+1 (415) 555-0134</span></div>
+      <div class="contact-info-item"><span class="ci-label">Facility</span><span>4200 Foundry Way, San Leandro, CA 94577</span></div>
+      <div class="contact-info-item"><span class="ci-label">Hours</span><span>Mon–Fri, 7:00–19:00 PT · Quote desk 24/7</span></div>
+      <div class="map-box"><canvas id="mapCanvas" style="width:100%;height:100%;"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<button class="chat-fab" aria-label="Open design assistant chat">✦</button>
+
 <footer>
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h4>AKGP Precision Manufacturing</h4>
-        <p>Contract CNC machining, fabrication, and assembly for teams that can't afford tolerance drift. Prototype through production run.</p>
+        <div class="logo"><span class="logo-mark"></span>AKGP PRECISION</div>
+        <p style="font-size:13px;color:var(--steel);margin-top:16px;max-width:260px;line-height:1.6;">Industrial-grade additive manufacturing for engineering teams who can't afford surprises.</p>
       </div>
       <div>
-        <h4>Site</h4>
-        <ul>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="capabilities.html">Capabilities</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="blog.html">Blog</a></li>
-        </ul>
+        <h5>Process</h5>
+        <a href="#tech">FDM Printing</a><a href="#tech">SLA / Resin</a><a href="#tech">SLS Nylon</a><a href="#tech">Metal Printing</a>
       </div>
       <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="contact.html">Get a quote</a></li>
-          <li><a href="contact.html">Book a call</a></li>
-          <li><a href="events.html">Visit the shop floor</a></li>
-        </ul>
+        <h5>Company</h5>
+        <a href="#gallery">Project Gallery</a><a href="#materials">Materials</a><a href="#contact">Contact</a><a href="#quote">Get a Quote</a>
       </div>
       <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:quotes@akgpmanuf.com">quotes@akgpmanuf.com</a></li>
-          <li><a href="tel:+10000000000">+1 (000) 000-0000</a></li>
-          <li>Mon–Fri · 07:00–18:00</li>
-        </ul>
+        <h5>Account</h5>
+        <a href="#">Customer Login</a><a href="#">Project Tracking</a><a href="#">Order History</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 AKGP PRECISION MANUFACTURING</span>
-      <span>ISO 9001 STYLE QC · PLACEHOLDER DEMO SITE</span>
+      <span>SAN LEANDRO, CA · ISO 9001 IN PROGRESS</span>
     </div>
   </div>
 </footer>
-<script src="js/main.js"></script>
+
+<script>
+/* ================= DATA ================= */
+const techData = [
+  {
+    name:"FDM Printing", sub:"Fused Deposition", accuracy:70,
+    applications:["Functional prototypes","Jigs & fixtures","Enclosures","Low-cost iteration"],
+    materials:["PLA","ABS","PETG","ASA","TPU"],
+    accuracyText:"±0.15mm typical",
+    industries:["Consumer Products","Robotics","Industrial Equipment"]
+  },
+  {
+    name:"SLA / Resin", sub:"Stereolithography", accuracy:88,
+    applications:["High-detail prototypes","Investment casting patterns","Medical models"],
+    materials:["Standard Resin","Tough Resin","Castable Resin","Dental Resin"],
+    accuracyText:"±0.05mm typical",
+    industries:["Medical","Consumer Products","Jewelry"]
+  },
+  {
+    name:"SLS Nylon", sub:"Selective Laser Sintering", accuracy:80,
+    applications:["Load-bearing parts","Living hinges","Complex geometry","Snap fits"],
+    materials:["Nylon PA12","Nylon PA11","Glass-Filled Nylon"],
+    accuracyText:"±0.1mm typical",
+    industries:["Automotive","Robotics","Industrial Equipment"]
+  },
+  {
+    name:"Metal 3D Printing", sub:"DMLS / SLM", accuracy:95,
+    applications:["Flight hardware","Tooling inserts","End-use parts"],
+    materials:["Aluminum AlSi10Mg","Titanium Ti-6Al-4V","Stainless 316L","Inconel 718"],
+    accuracyText:"±0.05mm typical",
+    industries:["Aerospace","Medical","Automotive"]
+  },
+  {
+    name:"Carbon Fiber Composite", sub:"CF-Reinforced FDM", accuracy:75,
+    applications:["High-stiffness brackets","Drone frames","Structural jigs"],
+    materials:["Carbon-Nylon","Carbon-PETG","Continuous Fiber"],
+    accuracyText:"±0.12mm typical",
+    industries:["Aerospace","Robotics","Automotive"]
+  }
+];
+
+const techTabs = document.getElementById('techTabs');
+const techPanel = document.getElementById('techPanel');
+
+function renderTech(i){
+  techTabs.innerHTML = techData.map((t,idx)=>`
+    <button class="tech-tab ${idx===i?'active':''}" data-i="${idx}">
+      <span class="t-name">${t.name}</span><span class="t-sub">${t.sub}</span>
+    </button>`).join('');
+  const t = techData[i];
+  techPanel.innerHTML = `
+    <div class="tech-panel-col"><h4>Applications</h4><ul>${t.applications.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+    <div class="tech-panel-col"><h4>Materials</h4><ul>${t.materials.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+    <div class="tech-panel-col"><h4>Accuracy</h4><p>${t.accuracyText}</p><div class="accuracy-bar"><div class="accuracy-fill" style="width:${t.accuracy}%"></div></div></div>
+    <div class="tech-panel-col"><h4>Industries Served</h4><ul>${t.industries.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+  `;
+  techTabs.querySelectorAll('.tech-tab').forEach(btn=>{
+    btn.onclick = ()=> renderTech(parseInt(btn.dataset.i));
+  });
+}
+renderTech(3);
+
+/* ---------- materials table ---------- */
+const materials = [
+  {name:"PLA", strength:2, heat:"55°C", app:"General prototyping, form/fit checks", note:"Low cost, easy to print"},
+  {name:"ABS", strength:3, heat:"85°C", app:"Enclosures, snap-fit assemblies", note:"Good impact resistance"},
+  {name:"PETG", strength:3, heat:"70°C", app:"Outdoor & moisture-exposed parts", note:"Chemical resistant"},
+  {name:"Nylon PA12", strength:4, heat:"95°C", app:"Living hinges, gears, brackets", note:"Excellent fatigue resistance"},
+  {name:"Carbon Fiber Nylon", strength:5, heat:"110°C", app:"High-stiffness structural parts", note:"Best strength-to-weight"},
+  {name:"TPU", strength:2, heat:"60°C", app:"Gaskets, grips, flexible housings", note:"Shore 95A flexibility"},
+  {name:"Standard Resin", strength:2, heat:"50°C", app:"Detailed visual prototypes", note:"Smooth surface finish"},
+  {name:"Titanium Ti-6Al-4V", strength:5, heat:"400°C+", app:"Flight hardware, medical implants", note:"Aerospace-grade alloy"},
+];
+document.getElementById('materialRows').innerHTML = materials.map(m=>`
+  <div class="material-row">
+    <span class="m-name">${m.name}</span>
+    <span class="strength-dots">${[1,2,3,4,5].map(n=>`<i class="${n<=m.strength?'on':''}"></i>`).join('')}</span>
+    <span>${m.heat}</span>
+    <span class="apps">${m.app}</span>
+    <span class="apps">${m.note}</span>
+  </div>
+`).join('');
+
+/* ---------- gallery (canvas placeholder art, distinct per tile) ---------- */
+const galleryItems = [
+  {tag:"Aerospace Bracket", name:"Ti Lattice Mount", big:true, seed:1},
+  {tag:"Robotics", name:"Actuator Housing", seed:2},
+  {tag:"Medical", name:"Surgical Guide", seed:3},
+  {tag:"Automotive", name:"Intake Manifold Fixture", seed:4},
+  {tag:"Consumer", name:"Enclosure Redesign", seed:5},
+];
+const galleryGrid = document.getElementById('galleryGrid');
+galleryGrid.innerHTML = galleryItems.map((g,idx)=>`
+  <div class="g-item ${g.big?'big':''}">
+    <canvas class="g-canvas" id="gcanvas${idx}"></canvas>
+    <div class="g-tag"><div class="gn">${g.tag}</div><h5>${g.name}</h5></div>
+  </div>
+`).join('');
+
+function drawWireframe(canvas, seed){
+  const ctx = canvas.getContext('2d');
+  function resize(){
+    canvas.width = canvas.clientWidth * devicePixelRatio;
+    canvas.height = canvas.clientHeight * devicePixelRatio;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  let rot = seed;
+  function draw(){
+    resize();
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = '#14171B';
+    ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle = 'rgba(255,106,26,0.5)';
+    ctx.lineWidth = 1;
+    const cx = w/2, cy = h/2, size = Math.min(w,h)*0.28;
+    // simple isometric-ish rotating cube grid as abstract "part" representation
+    for(let i=0;i<6;i++){
+      const angle = rot + i*0.6;
+      const r = size + i*6;
+      ctx.beginPath();
+      for(let a=0;a<=6;a++){
+        const ang = angle + a*(Math.PI*2/6);
+        const x = cx + Math.cos(ang)*r;
+        const y = cy + Math.sin(ang)*r*0.55 + i*4 - 12;
+        if(a===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+    rot += 0.0025;
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+galleryItems.forEach((g,idx)=> drawWireframe(document.getElementById('gcanvas'+idx), g.seed));
+
+/* ---------- hero build canvas: layer-stacking animation ---------- */
+const buildCanvas = document.getElementById('buildCanvas');
+const bctx = buildCanvas.getContext('2d');
+let totalLayers = 240, currentLayer = 0;
+function resizeBuild(){
+  buildCanvas.width = buildCanvas.clientWidth * devicePixelRatio;
+  buildCanvas.height = buildCanvas.clientHeight * devicePixelRatio;
+}
+resizeBuild();
+window.addEventListener('resize', resizeBuild);
+
+function drawBuild(){
+  resizeBuild();
+  const w = buildCanvas.width, h = buildCanvas.height;
+  bctx.fillStyle = '#14171B';
+  bctx.fillRect(0,0,w,h);
+
+  // grid floor
+  bctx.strokeStyle = 'rgba(139,147,160,0.12)';
+  bctx.lineWidth = 1;
+  for(let x=0;x<w;x+=w/14){ bctx.beginPath(); bctx.moveTo(x,0); bctx.lineTo(x,h); bctx.stroke(); }
+  for(let y=0;y<h;y+=h/14){ bctx.beginPath(); bctx.moveTo(0,y); bctx.lineTo(w,y); bctx.stroke(); }
+
+  const progress = (currentLayer % totalLayers) / totalLayers;
+  const cx = w/2;
+  const baseY = h*0.82;
+  const maxHeight = h*0.55;
+  const builtHeight = maxHeight * progress;
+  const partWidth = w*0.34;
+
+  // part silhouette (tapered shape) built up in horizontal layer bands
+  const layerPx = 3.2 * devicePixelRatio;
+  const numBands = Math.floor(builtHeight/layerPx);
+  for(let i=0;i<numBands;i++){
+    const t = i/ (maxHeight/layerPx);
+    const bw = partWidth * (1 - 0.35*Math.sin(t*Math.PI)); // slight organic taper
+    const y = baseY - i*layerPx;
+    const alpha = 0.55 + 0.45*(i/numBands);
+    bctx.fillStyle = i === numBands-1 ? '#FF6A1A' : `rgba(216,219,223,${alpha*0.5})`;
+    bctx.fillRect(cx - bw/2, y-layerPx, bw, layerPx-0.6);
+  }
+
+  // scanning laser line at current build height
+  const laserY = baseY - builtHeight;
+  bctx.strokeStyle = '#FF6A1A';
+  bctx.lineWidth = 2*devicePixelRatio;
+  bctx.globalAlpha = 0.85;
+  bctx.beginPath();
+  bctx.moveTo(cx-partWidth*0.9, laserY);
+  bctx.lineTo(cx+partWidth*0.9, laserY);
+  bctx.stroke();
+  bctx.globalAlpha = 1;
+
+  // base plate
+  bctx.fillStyle = '#2A2F35';
+  bctx.fillRect(cx-partWidth*0.9, baseY, partWidth*1.8, h*0.03);
+
+  currentLayer += 0.6;
+  if(currentLayer >= totalLayers*1.15) currentLayer = 0;
+  document.getElementById('layerCount').textContent = `LAYER ${String(Math.min(Math.floor(currentLayer),totalLayers)).padStart(3,'0')} / ${totalLayers}`;
+
+  requestAnimationFrame(drawBuild);
+}
+drawBuild();
+
+/* ---------- map canvas placeholder ---------- */
+const mapCanvas = document.getElementById('mapCanvas');
+const mctx = mapCanvas.getContext('2d');
+function drawMap(){
+  mapCanvas.width = mapCanvas.clientWidth*devicePixelRatio;
+  mapCanvas.height = mapCanvas.clientHeight*devicePixelRatio;
+  const w=mapCanvas.width,h=mapCanvas.height;
+  mctx.fillStyle='#14171B'; mctx.fillRect(0,0,w,h);
+  mctx.strokeStyle='rgba(139,147,160,0.15)'; mctx.lineWidth=1;
+  for(let x=0;x<w;x+=w/10){mctx.beginPath();mctx.moveTo(x,0);mctx.lineTo(x,h);mctx.stroke();}
+  for(let y=0;y<h;y+=h/6){mctx.beginPath();mctx.moveTo(0,y);mctx.lineTo(w,y);mctx.stroke();}
+  mctx.fillStyle='#FF6A1A';
+  mctx.beginPath(); mctx.arc(w*0.55,h*0.45,5*devicePixelRatio,0,Math.PI*2); mctx.fill();
+  mctx.strokeStyle='rgba(255,106,26,0.4)';
+  mctx.beginPath(); mctx.arc(w*0.55,h*0.45,14*devicePixelRatio,0,Math.PI*2); mctx.stroke();
+}
+drawMap();
+window.addEventListener('resize', drawMap);
+
+/* ---------- quote calculator logic ---------- */
+const matRates = {0:14,1:18,2:26,3:38,4:64,5:110,6:72};
+const finRates = {0:0,1:6,2:14,3:26};
+const matSelect = document.getElementById('matSelect');
+const finSelect = document.getElementById('finSelect');
+const qtyInput = document.getElementById('qtyInput');
+
+function updateQuote(){
+  const base = matRates[matSelect.selectedIndex];
+  const fin = finRates[finSelect.selectedIndex];
+  const qty = Math.max(1, parseInt(qtyInput.value)||1);
+  const total = (base+fin)*qty;
+  document.getElementById('baseCost').textContent = '$'+base.toFixed(2);
+  document.getElementById('finCost').textContent = '$'+fin.toFixed(2);
+  document.getElementById('qtyMult').textContent = '×'+qty;
+  document.getElementById('totalCost').textContent = '$'+total.toFixed(2);
+  document.getElementById('leadTime').textContent = qty>10 ? '5–7 days' : '2–3 days';
+}
+[matSelect,finSelect,qtyInput].forEach(el=> el.addEventListener('input', updateQuote));
+updateQuote();
+
+/* ---------- dropzone ---------- */
+const dropzone = document.getElementById('dropzone');
+const fname = document.getElementById('fname');
+dropzone.addEventListener('click', ()=>{
+  const inp = document.createElement('input');
+  inp.type='file'; inp.accept='.stl,.step,.stp,.iges,.igs';
+  inp.onchange = e => { if(e.target.files[0]) fname.textContent = '✓ '+e.target.files[0].name; };
+  inp.click();
+});
+['dragenter','dragover'].forEach(ev=> dropzone.addEventListener(ev, e=>{e.preventDefault(); dropzone.classList.add('drag');}));
+['dragleave','drop'].forEach(ev=> dropzone.addEventListener(ev, e=>{e.preventDefault(); dropzone.classList.remove('drag');}));
+dropzone.addEventListener('drop', e=>{
+  const f = e.dataTransfer.files[0];
+  if(f) fname.textContent = '✓ '+f.name;
+});
+
+/* ---------- scroll reveal ---------- */
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.to(el, {
+    opacity:1, y:0, duration:0.8, ease:'power2.out',
+    scrollTrigger:{trigger:el, start:'top 85%'}
+  });
+});
+gsap.utils.toArray('.industry-card, .cap-item, .why-item, .g-item').forEach((el,i)=>{
+  gsap.from(el, {
+    opacity:0, y:18, duration:0.6, delay:(i%5)*0.05, ease:'power2.out',
+    scrollTrigger:{trigger:el, start:'top 92%'}
+  });
+});
+</script>
 </body>
 </html>
